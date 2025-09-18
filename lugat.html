@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lug‘at</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Dictionary faylini ulash -->
+  <script src="dictionary.js"></script>
+</head>
+<body class="min-h-screen bg-gradient-to-br from-blue-100 via-white to-blue-50 flex flex-col items-center justify-center p-6">
+
+  <!-- Title -->
+  <h1 class="text-5xl font-extrabold text-blue-600 drop-shadow-md mb-10 text-center">
+    📖 O‘zbekcha – Inglizcha Lug‘at
+  </h1>
+
+  <!-- Search box (so'z kiritadigan joy) -->
+  <div class="w-full max-w-2xl flex gap-3">
+    <input
+      id="searchInput"
+      type="text"
+      placeholder="So‘zni kiriting..."
+      class="flex-1 p-5 text-2xl rounded-2xl border-2 border-blue-400 shadow focus:outline-none focus:ring-4 focus:ring-blue-200"
+      onkeydown="if(event.key==='Enter'){searchWord()}"
+    />
+    <button
+      onclick="searchWord()"
+      class="px-6 py-4 text-2xl bg-blue-600 text-white font-semibold rounded-2xl shadow hover:bg-blue-700 active:scale-95 transition"
+    >
+      Izlash 🔍
+    </button>
+  </div>
+
+  <!-- Result -->
+  <div id="result" class="mt-10 w-full max-w-xl hidden">
+    <div class="bg-white rounded-3xl shadow-2xl p-8 text-center">
+      <p id="uzWord" class="text-3xl font-bold text-gray-800 mb-4"></p>
+      <p id="enWord" class="text-4xl font-extrabold text-blue-600"></p>
+    </div>
+  </div>
+
+  <script>
+    function searchWord() {
+      const input = document.getElementById("searchInput").value.toLowerCase();
+      const resultBox = document.getElementById("result");
+      const uzWord = document.getElementById("uzWord");
+      const enWord = document.getElementById("enWord");
+
+      if (dictionary[input]) {
+        uzWord.textContent = input;
+        enWord.textContent = dictionary[input];
+      } else {
+        uzWord.textContent = input;
+        enWord.textContent = "❌ Topilmadi";
+      }
+
+      resultBox.classList.remove("hidden");
+    }
+  </script>
+</body>
+</html>
